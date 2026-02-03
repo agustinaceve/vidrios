@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acevedo Vidrios | Cristalería y Aberturas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-vidrio: #0077b6;
+            --celeste-claro: #90e0ef;
+            --oscuro-pro: #03045e;
+            --blanco: #ffffff;
+            --facebook: #1877f2;
+            --instagram: #e4405f;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, rgba(3, 4, 94, 0.9), rgba(0, 119, 182, 0.7)), 
+                        url('https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.5));
+        }
+
+        /* ICONOS DE REDES EN EL HEADER */
+        .redes-header {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .redes-header a {
+            color: white;
+            font-size: 2rem;
+            transition: 0.3s;
+        }
+
+        .redes-header a:hover {
+            color: var(--celeste-claro);
+            transform: translateY(-5px);
+        }
+
+        /* --- GALERÍA --- */
+        #galeria { padding: 60px 20px; max-width: 1200px; margin: auto; }
+        h2 { text-align: center; font-family: 'Syncopate'; color: var(--oscuro-pro); margin-bottom: 40px; }
+
+        .filtros { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+
+        .btn-filtro {
+            padding: 10px 30px;
+            border: 2px solid var(--azul-vidrio);
+            background: transparent;
+            color: var(--azul-vidrio);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-filtro.active, .btn-filtro:hover { background: var(--azul-vidrio); color: white; }
+
+        .grid-trabajos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+        .tarjeta { position: relative; height: 300px; overflow: hidden; border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .tarjeta img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .tarjeta:hover img { transform: scale(1.1); }
+
+        .info {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 4, 94, 0.8);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.4s; color: white; text-align: center; padding: 20px;
+        }
+        .tarjeta:hover .info { opacity: 1; }
+
+        /* --- CONTACTO --- */
+        #contacto { background: #fff; padding: 80px 20px; text-align: center; }
+        .mapa-contenedor { max-width: 1000px; margin: 30px auto; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+
+        #btn-whatsapp {
+            background: #25d366; color: white; padding: 20px 50px; text-decoration: none;
+            font-weight: 700; font-size: 1.2rem; display: inline-block; border-radius: 8px; transition: 0.3s;
+        }
+        #btn-whatsapp:hover { background: #128c7e; transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--oscuro-pro);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .social-footer {
+            margin-bottom: 20px;
+        }
+
+        .social-footer a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .fa-facebook:hover { color: var(--facebook); }
+        .fa-instagram:hover { color: var(--instagram); }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="font-size: 80px; animation: bounce 3s infinite ease-in-out;">👷‍♂️</div>
+        <h1>ACEVEDO VIDRIOS</h1>
+        <p>Calidad y Compromiso en cada Corte</p>
+        
+        <div class="redes-header">
+            <a href="https://facebook.com/TU_PAGINA" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/TU_USUARIO" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <section id="galeria">
+        <h2>Nuestros Trabajos</h2>
+        <div class="filtros">
+            <button class="btn-filtro active" data-filter="todos">Todos</button>
+            <button class="btn-filtro" data-filter="vidrios">Vidrios</button>
+            <button class="btn-filtro" data-filter="espejos">Espejos</button>
+            <button class="btn-filtro" data-filter="aluminio">Aberturas</button>
+        </div>
+    
+        <div class="grid-trabajos">
+            <div class="tarjeta" data-category="vidrios">
+                <img src="img/descarga.jpg" alt="Vidrios">
+                <div class="info"><h3>Cortes a medida y colocación</h3></div>
+            </div>
+            <div class="tarjeta" data-category="espejos">
+                <img src="img/espejo.jpg" alt="Espejos">
+                <div class="info"><h3>Espejos Decorativos</h3></div>
+            </div>
+            <div class="tarjeta" data-category="aluminio">
+                <img src="img/mosquitero.jpg" alt="Aberturas">
+                <div class="info"><h3>Carpintería de Aluminio</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>CONTACTO Y UBICACIÓN</h2>
+        <div class="mapa-contenedor">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.608355675239!2d-65.1708892!3d-26.852445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942259dfdfcb56d3%3A0xb82246e0fed0813a!2sDorrego%201500%2C%20T4109BRE%20Banda%20del%20R%C3%ADo%20Sal%C3%AD%2C%20Tucum%C3%A1n!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" 
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+        <p>📍 Dorrego 1500, Banda del Río Salí, Tucumán</p>
+        <p>📞 381 3327405</p>
+        <br>
+        <a href="#" id="btn-whatsapp">SOLICITAR PRESUPUESTO</a>
+    </section>
+
+    <footer>
+        <div class="social-footer">
+            <a href="https://facebook.com/TU_PAGINA" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com/TU_USUARIO" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2026 Acevedo Vidrios - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const numeroTelefono = "543813327405";
+            document.getElementById('btn-whatsapp').href = `https://wa.me/${numeroTelefono}?text=Hola Acevedo Vidrios, consulto por un presupuesto...`;
+
+            const botones = document.querySelectorAll('.btn-filtro');
+            const tarjetas = document.querySelectorAll('.tarjeta');
+
+            botones.forEach(boton => {
+                boton.addEventListener('click', () => {
+                    botones.forEach(b => b.classList.remove('active'));
+                    boton.classList.add('active');
+                    const filtro = boton.getAttribute('data-filter');
+                    tarjetas.forEach(t => {
+                        if (filtro === 'todos' || t.getAttribute('data-category') === filtro) {
+                            t.style.display = 'block';
+                        } else {
+                            t.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
